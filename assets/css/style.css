@@ -10,7 +10,6 @@
   --nav-h: 64px;
   --ease: cubic-bezier(.2, .7, .1, 1);
   --font: "Archivo", "Helvetica Neue", Arial, sans-serif;
-  --p: 0;          /* progres scroll hero 0..1 (diisi JS) */
 }
 
 *, *::before, *::after { box-sizing: border-box; }
@@ -36,20 +35,15 @@ button { font: inherit; color: inherit; background: none; border: 0; cursor: poi
 .bg img {
   width: 100%; height: 100%; object-fit: cover;
   object-position: 50% 42%;
-  transform: scale(calc(1.08 - var(--p) * .04)) translate3d(0, calc(var(--p) * -2%), 0);
-  will-change: transform;
 }
 .bg__shade {
   position: absolute; inset: 0;
   background:
     linear-gradient(180deg, rgba(7,8,7,.45) 0%, rgba(7,8,7,.15) 35%, rgba(7,8,7,.55) 100%),
-    rgba(7,8,7, calc(.18 + var(--p) * .64));
+    rgba(7,8,7,.18);
 }
-/* setelah hero: makin gelap seperti versi referensi */
-.bg::after {
-  content: ""; position: absolute; inset: 0; background: var(--black);
-  opacity: var(--dark, 0); transition: opacity .1s linear;
-}
+/* lapisan hitam: makin gelap saat scroll. Hanya opacity yang diubah JS (murah, di GPU) */
+.bg__dark { position: absolute; inset: 0; background: var(--black); opacity: 0; will-change: opacity; }
 
 /* ---------- nav ---------- */
 .nav {
@@ -58,7 +52,6 @@ button { font: inherit; color: inherit; background: none; border: 0; cursor: poi
   padding: 0 var(--pad);
   padding-top: env(safe-area-inset-top);
   display: grid; grid-template-columns: 1fr auto 1fr; align-items: center;
-  mix-blend-mode: difference;
 }
 .nav__link { font-size: 14px; letter-spacing: .01em; position: relative; justify-self: start; }
 .nav__link:last-child { justify-self: end; }
@@ -92,8 +85,7 @@ button { font: inherit; color: inherit; background: none; border: 0; cursor: poi
   line-height: .84; letter-spacing: -.035em;
   text-align: center;
   transform-origin: 50% 50%;
-  will-change: transform;
-  text-shadow: 0 2px 40px rgba(0,0,0,.18);
+  will-change: transform, opacity;
 }
 .title__line { display: block; overflow: hidden; padding: 0 .04em .02em; }
 .title__word { display: inline-block; transform: translate3d(0, 105%, 0) rotate(4deg); transition: transform 1.2s var(--ease); }
@@ -105,12 +97,11 @@ body:not(.is-loading) .title__word { transform: none; }
   right: var(--pad); bottom: calc(var(--pad) + 8px);
   max-width: 290px; margin: 0;
   font-size: 15px; line-height: 1.4;
-  opacity: calc(1 - var(--p) * 3);
+  text-shadow: 0 1px 12px rgba(0,0,0,.35);
 }
 .hero__scroll {
   position: absolute; left: var(--pad); bottom: calc(var(--pad) + 8px); z-index: 4;
   font-size: 12px; letter-spacing: .14em; text-transform: uppercase; color: var(--muted);
-  opacity: calc(1 - var(--p) * 4);
 }
 .hero__scroll::before {
   content: ""; display: inline-block; width: 28px; height: 1px; background: currentColor;
@@ -127,12 +118,13 @@ body:not(.is-loading) .title__word { transform: none; }
   left: var(--x); top: var(--y);
   border-radius: 6px; overflow: hidden; background: #222;
   box-shadow: 0 20px 50px -20px rgba(0,0,0,.55);
-  transform: translate3d(var(--tx, 0px), var(--ty, 0px), 0) scale(var(--s, 1));
   opacity: 0; transition: opacity 1s var(--ease);
-  will-change: transform;
+  will-change: transform, opacity;
 }
 .floater video, .floater img { width: 100%; height: 100%; object-fit: cover; }
-body:not(.is-loading) .floater { opacity: calc(1 - var(--p) * 1.6); }
+body:not(.is-loading) .floater { opacity: 1; }
+/* layar sentuh: tanpa bayangan besar di atas video (berat untuk GPU ponsel) */
+@media (hover: none), (pointer: coarse) { .floater { box-shadow: none; } }
 
 .reveal-line { transition: opacity 1s var(--ease) .6s, transform 1s var(--ease) .6s; }
 body.is-loading .reveal-line { opacity: 0 !important; transform: translateY(14px); }

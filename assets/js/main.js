@@ -14,7 +14,18 @@
   const FLOATERS = window.FLOATERS || [];
 
   /* ---------- intro ---------- */
-  const start = () => requestAnimationFrame(() => body.classList.remove("is-loading"));
+  let introDone = false;
+  const start = () => requestAnimationFrame(() => {
+    body.classList.remove("is-loading");
+    // setelah animasi masuk selesai: matikan transisi CSS pada elemen yang digerakkan JS,
+    // lalu baru putar video kecil (tidak berebut GPU dengan animasi intro)
+    setTimeout(() => {
+      introDone = true;
+      for (const el of fadeEls) el.style.transition = "none";
+      for (const f of floaters) { f.el.style.transition = "none"; if (!saveData && lastP < 0.99) play(f.v); }
+      tick(true);
+    }, 1700);
+  });
   if (document.fonts && document.fonts.ready) {
     Promise.race([document.fonts.ready, new Promise((r) => setTimeout(r, 900))]).then(start);
   } else start();
@@ -58,8 +69,7 @@
       const v = vid(f.preview, f.poster);
       el.appendChild(v);
       floatWrap.appendChild(el);
-      floaters.push({ el, v, depth, x: 0, y: 0 });
-      if (!saveData) play(v);
+      floaters.push({ el, v, depth });
     });
   }
 
@@ -175,45 +185,56 @@
   }
 
   let mouseX = 0, mouseY = 0, mx = 0, my = 0;
-  let lastP = -1, running = false;
+  let lastP = -1, lastDark = -1, running = false;
+  const darkEl = $(".bg__dark");
+  const fadeEls = [$(".hero__intro"), $(".hero__scroll")].filter(Boolean);
+  const setOp = (el, v) => { const t = v.toFixed(3); if (el._op !== t) { el.style.opacity = t; el._op = t; } };
 
   function tick(force) {
     const y = scrollY;
     let p = 0;
     if (geo) {
       p = clamp((y - geo.heroTop) / (geo.range * 0.8));
+      p = Math.round(p * 1000) / 1000;
       if (p !== lastP || force) {
         const e = ease(p);
-        doc.style.setProperty("--p", p.toFixed(4));
         if (!reduce) {
           title.style.transform =
-            `translate3d(${geo.dx * e}px, ${geo.dy * e}px, 0) scale(${lerp(1, geo.s, e)})`;
+            `translate3d(${(geo.dx * e).toFixed(1)}px, ${(geo.dy * e).toFixed(1)}px, 0) scale(${lerp(1, geo.s, e).toFixed(4)})`;
         }
-        title.style.opacity = p > 0.97 ? 0 : 1;
+        setOp(title, p > 0.97 ? 0 : 1);
         nav.classList.toggle("nav--logo", p > 0.97);
+        if (introDone) {
+          setOp(fadeEls[0], clamp(1 - p * 3));
+          if (fadeEls[1]) setOp(fadeEls[1], clamp(1 - p * 4));
+        }
+        // video kecil berhenti & disembunyikan saat tidak terlihat (hemat baterai/GPU)
+        const hidden = p >= 0.99;
+        if ((lastP >= 0.99) !== hidden || force) {
+          for (const f of floaters) {
+            f.el.style.visibility = hidden ? "hidden" : "";
+            if (hidden) f.v.pause(); else if (introDone && !saveData) play(f.v);
+          }
+        }
         lastP = p;
       }
     }
-    // gelapkan latar penuh saat masuk area karya
-    const dark = clamp((y - innerHeight * 1.4) / (innerHeight * 0.8));
-    doc.style.setProperty("--dark", (dark * 0.9).toFixed(3));
+    // latar makin gelap: selama hero (0.18 -> ~0.8) lalu hitam penuh di area karya
+    if (darkEl) {
+      const after = clamp((y - innerHeight * 1.4) / (innerHeight * 0.8));
+      const d = Math.round(Math.max(p * 0.75, after * 0.9) * 100) / 100;
+      if (d !== lastDark) { darkEl.style.opacity = d; lastDark = d; }
+    }
 
     // parallax floaters: mouse (desktop) + scroll
     mx = lerp(mx, mouseX, 0.08); my = lerp(my, mouseY, 0.08);
-    if (!reduce) {
+    if (!reduce && p < 0.99) {
       for (const f of floaters) {
         const tx = mx * 26 * f.depth;
         const ty = my * 20 * f.depth - p * innerHeight * 0.55 * f.depth;
-        f.el.style.setProperty("--tx", tx.toFixed(1) + "px");
-        f.el.style.setProperty("--ty", ty.toFixed(1) + "px");
-        f.el.style.setProperty("--s", (1 - p * 0.25).toFixed(3));
+        f.el.style.transform = `translate3d(${tx.toFixed(1)}px, ${ty.toFixed(1)}px, 0) scale(${(1 - p * 0.25).toFixed(3)})`;
+        if (introDone) setOp(f.el, clamp(1 - p * 1.6));
       }
-    }
-    // hentikan video floaters saat tak terlihat (hemat baterai)
-    const hidden = p >= 0.99;
-    for (const f of floaters) {
-      if (hidden && !f.v.paused) f.v.pause();
-      else if (!hidden && f.v.paused && f.v.src && !saveData) play(f.v);
     }
     return Math.abs(mx - mouseX) > 0.001 || Math.abs(my - mouseY) > 0.001;
   }
@@ -225,8 +246,16 @@
   function kick() { if (!running) { running = true; requestAnimationFrame(loop); } }
 
   addEventListener("scroll", kick, { passive: true });
-  let rT;
-  addEventListener("resize", () => { clearTimeout(rT); rT = setTimeout(measure, 120); }, { passive: true });
+  // di ponsel, bilah alamat yang muncul/hilang memicu resize tinggi saja — abaikan agar tidak patah-patah
+  let rT, lastW = innerWidth;
+  addEventListener("resize", () => {
+    if (!finePointer && innerWidth === lastW) return;
+    lastW = innerWidth;
+    clearTimeout(rT); rT = setTimeout(measure, 150);
+  }, { passive: true });
+  document.addEventListener("visibilitychange", () => {
+    for (const f of floaters) { if (document.hidden) f.v.pause(); else if (introDone && lastP < 0.99 && !saveData) play(f.v); }
+  });
   if (finePointer) {
     addEventListener("mousemove", (e) => {
       mouseX = e.clientX / innerWidth - 0.5;
@@ -237,8 +266,6 @@
   if (hero) {
     (document.fonts ? document.fonts.ready : Promise.resolve()).then(measure);
     measure();
-  } else {
-    addEventListener("scroll", () => doc.style.setProperty("--dark", "0"), { passive: true });
   }
 
   /* ---------- kursor "Play" mengikuti mouse ---------- */
