@@ -1,0 +1,9 @@
+{
+  "name": "bagoongyoo",
+  "private": true,
+  "scripts": {
+    "sync": "node scripts/sync-config.mjs",
+    "videos": "node scripts/optimize-videos.mjs",
+    "dev": "npx --yes serve -l 3000 ."
+  }
+}

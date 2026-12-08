@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>bagoongyoo — FPV Drone Pilot</title>
+  <meta name="description" content="bagoongyoo — pilot drone FPV. Sinematik, proximity, follow shot, dan one-take dari udara.">
+  <meta name="theme-color" content="#0b0d0c">
+  <meta property="og:title" content="bagoongyoo — FPV Drone Pilot">
+  <meta property="og:description" content="Portfolio drone FPV bagoongyoo.">
+  <meta property="og:image" content="/assets/img/og.jpg">
+  <meta property="og:type" content="website">
+  <link rel="icon" href="/assets/img/favicon.svg" type="image/svg+xml">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,300..900&display=swap">
+  <link rel="preload" as="image" type="image/webp" href="/assets/img/bg-900.webp"
+        imagesrcset="/assets/img/bg-900.webp 900w, /assets/img/bg-lg.webp 1125w" imagesizes="100vw">
+  <link rel="stylesheet" href="/assets/css/style.css">
+</head>
+<body class="is-loading page-home">
+  <!-- latar foto (fixed, aman untuk iOS) -->
+  <div class="bg" aria-hidden="true">
+    <picture>
+      <source type="image/webp" srcset="/assets/img/bg-900.webp 900w, /assets/img/bg-lg.webp 1125w" sizes="100vw">
+      <img src="/assets/img/bg-900.jpg" alt="" fetchpriority="high" decoding="async">
+    </picture>
+    <div class="bg__shade"></div>
+  </div>
+
+  <!-- kursor "Play" (desktop) -->
+  <div class="cursor" aria-hidden="true"><span>Play</span></div>
+
+  <header class="nav">
+    <a href="#work" class="nav__link">Work</a>
+    <a href="/" class="nav__logo" aria-label="bagoongyoo, beranda"><span>BAGOONG</span><span>YOO</span></a>
+    <a href="/info" class="nav__link">Info</a>
+  </header>
+
+  <main>
+    <!-- HERO: judul besar menyusut ke navbar saat di-scroll -->
+    <section class="hero" aria-label="Pembuka">
+      <div class="hero__sticky">
+        <div class="floaters" aria-hidden="true"></div>
+        <h1 class="title" aria-label="bagoongyoo">
+          <span class="title__line"><span class="title__word">BAGOONG</span></span>
+          <span class="title__line"><span class="title__word">YOO</span></span>
+        </h1>
+        <p class="hero__intro reveal-line">
+          Pilot drone FPV yang mengejar sudut yang tidak bisa dijangkau kamera biasa —
+          menyusuri lereng gunung, menembus kabut, mengikuti gerak dari jarak sejengkal.
+        </p>
+        <span class="hero__scroll" aria-hidden="true">Scroll</span>
+      </div>
+    </section>
+
+    <!-- META: tipe & kategori -->
+    <section class="meta" aria-label="Spesialisasi">
+      <div class="meta__col reveal">
+        <h2 class="label">Types</h2>
+        <ul class="list" id="types"></ul>
+      </div>
+      <div class="meta__col reveal">
+        <h2 class="label">Gear</h2>
+        <ul class="list">
+          <li>DJI Avata 2</li>
+          <li>DJI Mini 3 Pro</li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- WORK -->
+    <section class="work" id="work" aria-label="Karya">
+      <div class="grid" id="grid"></div>
+      <button class="more" id="more" type="button" hidden>Muat lagi</button>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <a href="https://www.instagram.com/bagoongyoo/" target="_blank" rel="noopener">Instagram</a>
+    <a href="https://wa.me/6281229419850" target="_blank" rel="noopener">WhatsApp</a>
+    <a href="mailto:badventure034@gmail.com" class="footer__mail">badventure034@gmail.com</a>
+  </footer>
+
+  <!-- MODAL VIDEO -->
+  <div class="modal" id="modal" role="dialog" aria-modal="true" aria-label="Pemutar video" hidden>
+    <button class="modal__close" type="button" aria-label="Tutup video">Close</button>
+    <div class="modal__frame">
+      <video class="modal__video" controls playsinline preload="none"></video>
+    </div>
+    <p class="modal__title"></p>
+  </div>
+
+  <script src="/assets/js/projects.js" defer></script>
+  <script src="/assets/js/main.js" defer></script>
+</body>
+</html>

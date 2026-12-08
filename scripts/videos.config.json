@@ -1,0 +1,436 @@
+{
+  "sourceDir": "D:/Portfolio Drone",
+  "floaters": [
+    {
+      "id": "float-1",
+      "src": "20261119_Df6Yn6Sn-5n.mp4",
+      "start": 0
+    },
+    {
+      "id": "float-2",
+      "src": "20261119_Df6Yn6OHzf_.mp4",
+      "start": 0
+    },
+    {
+      "id": "float-3",
+      "src": "20261119_Df6Yn6Yn0Tv.mp4",
+      "start": 0
+    },
+    {
+      "id": "float-4",
+      "src": "20261119_Df6Yn6QnyLs.mp4",
+      "start": 0
+    }
+  ],
+  "projects": [
+    {
+      "id": "20261201-dgzh6-htipo",
+      "title": "1 Des 2026",
+      "type": "Konser",
+      "client": "—",
+      "src": "20261201_DgZh6_HTIpo.mp4",
+      "start": 30
+    },
+    {
+      "id": "20261125-dgjnpzgyt9q",
+      "title": "25 Nov 2026",
+      "type": "Touring",
+      "client": "—",
+      "src": "20261125_DgJnPZgyt9q.mp4",
+      "start": 31
+    },
+    {
+      "id": "20261124-dgh6sifyaed",
+      "title": "24 Nov 2026",
+      "type": "Konser",
+      "client": "—",
+      "src": "20261124_DgH6siFyaED.mp4",
+      "start": 15
+    },
+    {
+      "id": "20261123-dgfhce6hiib",
+      "title": "23 Nov 2026",
+      "type": "Touring",
+      "client": "—",
+      "src": "20261123_DgFHcE6hiib.mp4",
+      "start": 25
+    },
+    {
+      "id": "20261123-dgexzxmhmk4",
+      "title": "23 Nov 2026",
+      "type": "Konser",
+      "client": "—",
+      "src": "20261123_DgEXZxMhMK4.mp4",
+      "start": 12
+    },
+    {
+      "id": "20261122-dgdrzutkwp2",
+      "title": "22 Nov 2026",
+      "type": "Konser",
+      "client": "—",
+      "src": "20261122_DgDRzutkwP2.mp4",
+      "start": 0
+    },
+    {
+      "id": "20261122-dgdanlpe81s",
+      "title": "22 Nov 2026",
+      "type": "Konser",
+      "client": "—",
+      "src": "20261122_DgDAnLpE81s.mp4",
+      "start": 0
+    },
+    {
+      "id": "20261122-dgczshyd7bq",
+      "title": "22 Nov 2026",
+      "type": "Konser",
+      "client": "—",
+      "src": "20261122_DgCzsHYD7bQ.mp4",
+      "start": 0
+    },
+    {
+      "id": "20261122-dgczrwtd32o",
+      "title": "22 Nov 2026",
+      "type": "Konser",
+      "client": "—",
+      "src": "20261122_DgCzrWtD32O.mp4",
+      "start": 0
+    },
+    {
+      "id": "20261122-dgczlefd5bg",
+      "title": "22 Nov 2026",
+      "type": "Konser",
+      "client": "—",
+      "src": "20261122_DgCzlEFD5Bg.mp4",
+      "start": 0
+    },
+    {
+      "id": "golden-hour",
+      "title": "22 Nov 2026",
+      "type": "Event",
+      "client": "—",
+      "src": "20261122_DgCVJPePHt5.mp4",
+      "start": 10
+    },
+    {
+      "id": "20261122-dgcrqefe-hg",
+      "title": "22 Nov 2026",
+      "type": "Konser",
+      "client": "—",
+      "src": "20261122_DgCrqEFE_hg.mp4",
+      "start": 0
+    },
+    {
+      "id": "20261122-dgcrmfvk6qj",
+      "title": "22 Nov 2026",
+      "type": "Konser",
+      "client": "—",
+      "src": "20261122_DgCrmfVk6Qj.mp4",
+      "start": 0
+    },
+    {
+      "id": "20261122-dgcrj-ne-nt",
+      "title": "22 Nov 2026",
+      "type": "Konser",
+      "client": "—",
+      "src": "20261122_DgCrj_nE-nT.mp4",
+      "start": 0
+    },
+    {
+      "id": "20261122-dgcl4ise9e3",
+      "title": "22 Nov 2026",
+      "type": "Konser",
+      "client": "—",
+      "src": "20261122_DgCl4isE9E3.mp4",
+      "start": 0
+    },
+    {
+      "id": "20261122-dgcl3jsk-z",
+      "title": "22 Nov 2026",
+      "type": "Konser",
+      "client": "—",
+      "src": "20261122_DgCl3jsk-Z_.mp4",
+      "start": 0
+    },
+    {
+      "id": "20261122-dgcl1q2e8bd",
+      "title": "22 Nov 2026",
+      "type": "Konser",
+      "client": "—",
+      "src": "20261122_DgCl1q2E8BD.mp4",
+      "start": 0
+    },
+    {
+      "id": "20261122-dgcbwm7dwdk",
+      "title": "22 Nov 2026",
+      "type": "Konser",
+      "client": "—",
+      "src": "20261122_DgCbwM7DwdK.mp4",
+      "start": 0
+    },
+    {
+      "id": "20261122-dgcbtljjzjj",
+      "title": "22 Nov 2026",
+      "type": "Konser",
+      "client": "—",
+      "src": "20261122_DgCbtlJjzJj.mp4",
+      "start": 0
+    },
+    {
+      "id": "20261122-dgc9725jz0f",
+      "title": "22 Nov 2026",
+      "type": "Konser",
+      "client": "—",
+      "src": "20261122_DgC9725jz0f.mp4",
+      "start": 0
+    },
+    {
+      "id": "20261122-dgc9-z4j61n",
+      "title": "22 Nov 2026",
+      "type": "Konser",
+      "client": "—",
+      "src": "20261122_DgC9-z4j61n.mp4",
+      "start": 0
+    },
+    {
+      "id": "20261122-dgc9-opd23i",
+      "title": "22 Nov 2026",
+      "type": "Konser",
+      "client": "—",
+      "src": "20261122_DgC9_opD23i.mp4",
+      "start": 0
+    },
+    {
+      "id": "20261122-dgc-dmvd-dy",
+      "title": "22 Nov 2026",
+      "type": "Konser",
+      "client": "—",
+      "src": "20261122_DgC-DMvD_Dy.mp4",
+      "start": 0
+    },
+    {
+      "id": "20261122-dgc-cxbjwb8",
+      "title": "22 Nov 2026",
+      "type": "Konser",
+      "client": "—",
+      "src": "20261122_DgC-CXBjwB8.mp4",
+      "start": 0
+    },
+    {
+      "id": "20261119-df6yn6sn-5n",
+      "title": "19 Nov 2026",
+      "type": "Touring",
+      "client": "—",
+      "src": "20261119_Df6Yn6Sn-5n.mp4",
+      "start": 0
+    },
+    {
+      "id": "20261119-df6yn6ohzf",
+      "title": "19 Nov 2026",
+      "type": "Event",
+      "client": "—",
+      "src": "20261119_Df6Yn6OHzf_.mp4",
+      "start": 0
+    },
+    {
+      "id": "20261030-dfiwvh0zxmu",
+      "title": "30 Okt 2026",
+      "type": "Konser",
+      "client": "—",
+      "src": "20261030_DfIWvh0zxmU.mp4",
+      "start": 8
+    },
+    {
+      "id": "20261030-dfiwmcptl48",
+      "title": "30 Okt 2026",
+      "type": "Konser",
+      "client": "—",
+      "src": "20261030_DfIWMCpTL48.mp4",
+      "start": 8
+    },
+    {
+      "id": "20261030-dfidgfntmrr",
+      "title": "30 Okt 2026",
+      "type": "Konser",
+      "client": "—",
+      "src": "20261030_DfIDGFNTmRR.mp4",
+      "start": 9
+    },
+    {
+      "id": "20261030-dfhtcdzj7m1",
+      "title": "30 Okt 2026",
+      "type": "Konser",
+      "client": "—",
+      "src": "20261030_DfHtCdZJ7M1.mp4",
+      "start": 13
+    },
+    {
+      "id": "20261030-dfhtakrzakz",
+      "title": "30 Okt 2026",
+      "type": "Konser",
+      "client": "—",
+      "src": "20261030_DfHTaKRzAkz.mp4",
+      "start": 10
+    },
+    {
+      "id": "20261030-dfhn9rijbjf",
+      "title": "30 Okt 2026",
+      "type": "Event",
+      "client": "—",
+      "src": "20261030_DfHN9riJbJf.mp4",
+      "start": 9
+    },
+    {
+      "id": "20261030-dfhjpsazir2",
+      "title": "30 Okt 2026",
+      "type": "Konser",
+      "client": "—",
+      "src": "20261030_DfHjPSazIR2.mp4",
+      "start": 14
+    },
+    {
+      "id": "20261030-dfha43bthar",
+      "title": "30 Okt 2026",
+      "type": "Konser",
+      "client": "—",
+      "src": "20261030_DfHa43BTHAr.mp4",
+      "start": 11
+    },
+    {
+      "id": "valley-flow",
+      "title": "Crowd Night",
+      "type": "Konser",
+      "client": "—",
+      "src": "20261030_DfH0yVxTAtL.mp4",
+      "start": 5
+    },
+    {
+      "id": "20260927-ddxtajmxcra",
+      "title": "27 Sep 2026",
+      "type": "Konser",
+      "client": "—",
+      "src": "20260927_DdxtajmxcrA.mp4",
+      "start": 64
+    },
+    {
+      "id": "20260920-ddhrz6yh273",
+      "title": "20 Sep 2026",
+      "type": "Konser",
+      "client": "—",
+      "src": "20260920_DdhRz6Yh273.mp4",
+      "start": 10
+    },
+    {
+      "id": "20260920-ddhbjn9zlzt",
+      "title": "20 Sep 2026",
+      "type": "Konser",
+      "client": "—",
+      "src": "20260920_DdhbJN9zLzt.mp4",
+      "start": 6
+    },
+    {
+      "id": "20260920-ddhb9horclz",
+      "title": "20 Sep 2026",
+      "type": "Konser",
+      "client": "—",
+      "src": "20260920_DdhB9HORClz.mp4",
+      "start": 8
+    },
+    {
+      "id": "20260920-ddgsydnx9bq",
+      "title": "20 Sep 2026",
+      "type": "Event",
+      "client": "—",
+      "src": "20260920_DdgSydNx9BQ.mp4",
+      "start": 5
+    },
+    {
+      "id": "20260920-ddgrnpcxfxc",
+      "title": "20 Sep 2026",
+      "type": "Konser",
+      "client": "—",
+      "src": "20260920_DdgrnPcxfXC.mp4",
+      "start": 10
+    },
+    {
+      "id": "20260920-ddgghcur-8i",
+      "title": "20 Sep 2026",
+      "type": "Konser",
+      "client": "—",
+      "src": "20260920_DdgghCUR_8i.mp4",
+      "start": 8
+    },
+    {
+      "id": "20260920-ddg8l2nr-ve",
+      "title": "20 Sep 2026",
+      "type": "Konser",
+      "client": "—",
+      "src": "20260920_Ddg8L2nR-ve.mp4",
+      "start": 12
+    },
+    {
+      "id": "ridge-chase",
+      "title": "19 Sep 2026",
+      "type": "Konser",
+      "client": "—",
+      "src": "20260919_DdeTJi8t24t.mp4",
+      "start": 8
+    },
+    {
+      "id": "20260730-dbaj4hma8b7",
+      "title": "30 Jul 2026",
+      "type": "Konser",
+      "client": "—",
+      "src": "20260730_Dbaj4hmA8b7.mp4",
+      "start": 11
+    },
+    {
+      "id": "cloud-line",
+      "title": "Stage Lights",
+      "type": "Konser",
+      "client": "—",
+      "src": "20260729_DbYIv87gc74.mp4",
+      "start": 6
+    },
+    {
+      "id": "mountain-dive",
+      "title": "Tegangan Tinggi 2026",
+      "type": "Konser",
+      "client": "—",
+      "src": "20260728_DbVkqreg0VI.mp4",
+      "start": 6
+    },
+    {
+      "id": "20260707-daez6fqyymb",
+      "title": "7 Jul 2026",
+      "type": "Event",
+      "client": "—",
+      "src": "20260707_DaeZ6fqyymB.mp4",
+      "start": 23
+    },
+    {
+      "id": "20260529-dy6mt1fvslo",
+      "title": "29 Mei 2026",
+      "type": "Touring",
+      "client": "—",
+      "src": "20260529_DY6mT1FvSLO.mp4",
+      "start": 20
+    },
+    {
+      "id": "reel-vertical",
+      "title": "25 Mei 2026",
+      "type": "Touring",
+      "client": "—",
+      "src": "20260525_DYviYH1SqDe.mp4",
+      "start": 3
+    }
+  ],
+  "exclude": [
+    "20261119_Df6Yn6Yn4Sr.mp4",
+    "20261119_Df6Yn6Yn0Tv.mp4",
+    "20261119_Df6Yn6UH03s.mp4",
+    "20261119_Df6Yn6Sn9kh.mp4",
+    "20261119_Df6Yn6Sn6ue.mp4",
+    "20261119_Df6Yn6Sn-8t.mp4",
+    "20261119_Df6Yn6QnyLs.mp4"
+  ]
+}
